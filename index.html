@@ -3,462 +3,162 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>《木蘭征戰：軍事職人任務地圖》</title>
-    <!-- 引入 Tailwind CSS 用於快速且美觀的排版 -->
+    <title>時空旅人--樂府文學之旅</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- 引入 Google Fonts: Noto Serif TC (思源宋體) 以營造古典氛圍 -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
-    <!-- 引入 FontAwesome 圖示庫 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
         body {
-            /* 使用古代宣紙/羊皮紙的底色 */
-            background-color: #f4ecd8;
-            font-family: 'Noto Serif TC', serif;
-            color: #2c241b;
-            background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100" height="100" filter="url(%23noise)" opacity="0.05"/></svg>');
+            font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+            background-color: #fdfbfb;
+            color: #4a4a4a;
         }
-
-        /* 漸顯動畫 */
-        .fade-in {
-            animation: fadeIn 0.8s ease-in-out forwards;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* 遊戲主要容器樣式：類似古代書卷 */
-        .scroll-container {
-            border: 8px solid transparent;
-            border-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30"><rect width="30" height="30" fill="none" stroke="%235a4a3a" stroke-width="4"/><rect width="22" height="22" x="4" y="4" fill="none" stroke="%235a4a3a" stroke-width="1"/></svg>') 10 stretch;
-            background-color: #faf5eb;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-        }
-
-        /* 按鈕 hover 特效 */
-        .btn-choice {
-            transition: all 0.2s ease;
-        }
-        .btn-choice:hover {
-            transform: translateX(5px);
-            background-color: #e2d5bc;
-            border-left-color: #8b0000;
-        }
+        /* 馬卡龍色系自定義 */
+        .macaron-blue { background-color: #E0F7FA; border-color: #B2EBF2; }
+        .macaron-pink { background-color: #FCE4EC; border-color: #F8BBD0; }
+        .macaron-yellow { background-color: #FFF9C4; border-color: #FFF59D; }
+        .macaron-green { background-color: #E8F5E9; border-color: #C8E6C9; }
+        .macaron-purple { background-color: #F3E5F5; border-color: #E1BEE7; }
+        .macaron-peach { background-color: #FBE9E7; border-color: #FFCCBC; }
         
-        /* 隱藏捲軸 */
-        ::-webkit-scrollbar {
-            width: 8px;
+        .textarea-custom {
+            background-color: rgba(255, 255, 255, 0.7);
+            transition: all 0.3s ease;
         }
-        ::-webkit-scrollbar-track {
-            background: #f4ecd8; 
+        .textarea-custom:focus {
+            background-color: #ffffff;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5);
         }
-        ::-webkit-scrollbar-thumb {
-            background: #8b0000; 
-            border-radius: 4px;
+        .stamp {
+            border: 2px dashed #ff9a9e;
+            color: #ff9a9e;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            transform: rotate(-5deg);
+            display: inline-block;
         }
     </style>
 </head>
-<body class="min-h-screen flex items-center justify-center p-4 md:p-8">
+<body class="antialiased min-h-screen py-8 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-[#fdfbfb] to-[#ebedee]">
 
-    <div id="app" class="w-full max-w-4xl mx-auto scroll-container p-6 md:p-10 flex flex-col relative h-[85vh] md:h-[80vh] overflow-hidden fade-in">
-        
-        <!-- 頂部狀態列 (預設隱藏，遊戲開始後顯示) -->
-        <div id="status-bar" class="hidden flex justify-between items-center border-b-2 border-[#5a4a3a] pb-4 mb-6">
-            <div class="flex items-center space-x-4">
-                <div class="text-xl font-bold flex items-center" title="軍費幣">
-                    <i class="fa-solid fa-coins text-yellow-600 mr-2"></i>
-                    <span id="coin-count">10</span>
+    <div class="max-w-4xl mx-auto">
+        <!-- 標題與開場白 -->
+        <header class="text-center mb-10 bg-white p-8 rounded-3xl shadow-sm border border-gray-100 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-3 bg-gradient-to-r from-[#FFB7B2] via-[#E2F0CB] to-[#B5EAD7]"></div>
+            <h1 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-4 tracking-wider">📜 穿越時空：樂府文學之旅</h1>
+            <p class="text-lg text-gray-600 mb-6 font-medium">—— 來自漢代採詩官的解密挑戰 ——</p>
+            
+            <div class="bg-gray-50 rounded-2xl p-6 text-left border-l-4 border-[#FFDAC1] shadow-inner">
+                <p class="text-lg leading-relaxed text-gray-700">
+                    <span class="font-bold text-xl text-[#ff9a9e]">「你好，時空旅人！</span>我是漢代樂府機構的<span class="font-bold">『採詩官-本官』</span>。
+                    聽說你們即將閱讀北朝傳唱的神曲《木蘭詩》？在出發前，本官需要你協助整理我們樂府的機密檔案，與我一同釐清這首詩背後的文學密碼。準備好接受挑戰了嗎？」
+                </p>
+            </div>
+        </header>
+
+        <form class="space-y-8">
+
+            <!-- 關卡一 -->
+            <section class="macaron-blue border-2 rounded-3xl p-6 sm:p-8 shadow-sm transform transition hover:-translate-y-1">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-2xl font-bold text-cyan-800">第一關：暖身題－樂府官的產生</h2>
+                    <span class="stamp border-cyan-400 text-cyan-500">尋找初衷</span>
                 </div>
-                <div class="text-xl font-bold flex items-center" title="警戒紅心">
-                    <i class="fa-solid fa-heart text-red-600 mr-2"></i>
-                    <span id="heart-count">3</span>
+                <div class="mb-4">
+                    <p class="text-lg leading-relaxed text-cyan-900">
+                        <span class="font-bold">採詩官提問：</span>「皇上每天在宮裡有聽不完的宮廷雅樂，但他卻特別擴建了『樂府』這個機構，派我們這些樂府官到街頭巷尾去聽老百姓的歌。你推測一下，高高在上的皇上，<span class="font-bold underline decoration-wavy decoration-cyan-400">為什麼要特地蒐集平民百姓的歌謠呢？</span>」
+                    </p>
                 </div>
-            </div>
-            <div class="text-sm md:text-base font-semibold text-gray-600">
-                當前位置：<span id="current-location" class="text-[#8b0000]">木蘭村</span>
-            </div>
-        </div>
+                <textarea rows="3" class="textarea-custom w-full rounded-xl p-4 border border-cyan-200 text-gray-700 resize-none" placeholder="時空旅人的推測是... (提示：想想統治者想了解什麼？)"></textarea>
+            </section>
 
-        <!-- 路線圖進度條 (預設隱藏) -->
-        <div id="progress-bar" class="hidden w-full mb-6 relative">
-            <div class="absolute top-1/2 left-0 w-full h-1 bg-stone-300 -translate-y-1/2 z-0"></div>
-            <div class="relative z-10 flex justify-between w-full px-2">
-                <div id="node-0" class="w-6 h-6 rounded-full bg-stone-400 border-2 border-[#5a4a3a] flex items-center justify-center text-xs text-white"><i class="fa-solid fa-house"></i></div>
-                <div id="node-1" class="w-6 h-6 rounded-full bg-stone-400 border-2 border-[#5a4a3a] flex items-center justify-center text-xs text-white"><i class="fa-solid fa-water"></i></div>
-                <div id="node-2" class="w-6 h-6 rounded-full bg-stone-400 border-2 border-[#5a4a3a] flex items-center justify-center text-xs text-white"><i class="fa-solid fa-campground"></i></div>
-                <div id="node-3" class="w-6 h-6 rounded-full bg-stone-400 border-2 border-[#5a4a3a] flex items-center justify-center text-xs text-white"><i class="fa-solid fa-chess-knight"></i></div>
-                <div id="node-4" class="w-6 h-6 rounded-full bg-stone-400 border-2 border-[#5a4a3a] flex items-center justify-center text-xs text-white"><i class="fa-solid fa-crown"></i></div>
+            <!-- 關卡二 -->
+            <section class="macaron-pink border-2 rounded-3xl p-6 sm:p-8 shadow-sm transform transition hover:-translate-y-1">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-2xl font-bold text-rose-800">第二關：基礎題（一）－樂府詩的 SOP</h2>
+                    <span class="stamp border-rose-300 text-rose-400">標準流程</span>
+                </div>
+                <div class="mb-4">
+                    <p class="text-lg leading-relaxed text-rose-900">
+                        <span class="font-bold">採詩官提問：</span>「我們在街頭聽到好歌後，會把『歌詞』記錄下來，帶回樂府請樂師配上『音樂』，讓大家可以傳唱。如果請你在腦海中畫出一首樂府詩誕生的『流程圖』，<span class="font-bold underline decoration-wavy decoration-rose-300">你會怎麼描述這三個步驟？</span>」
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <input type="text" class="textarea-custom w-full sm:w-1/3 rounded-xl p-4 border border-rose-200 text-center text-gray-700" placeholder="步驟 1">
+                    <svg class="w-6 h-6 text-rose-400 rotate-90 sm:rotate-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    <input type="text" class="textarea-custom w-full sm:w-1/3 rounded-xl p-4 border border-rose-200 text-center text-gray-700" placeholder="步驟 2">
+                    <svg class="w-6 h-6 text-rose-400 rotate-90 sm:rotate-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    <input type="text" class="textarea-custom w-full sm:w-1/3 rounded-xl p-4 border border-rose-200 text-center text-gray-700" placeholder="步驟 3">
+                </div>
+            </section>
+
+            <!-- 關卡三 -->
+            <section class="macaron-yellow border-2 rounded-3xl p-6 sm:p-8 shadow-sm transform transition hover:-translate-y-1">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-2xl font-bold text-yellow-800">第三關：基礎題（二）－自帶 BGM 的歌詞密碼</h2>
+                    <span class="stamp border-yellow-400 text-yellow-600">流行元素</span>
+                </div>
+                <div class="mb-4">
+                    <p class="text-lg leading-relaxed text-yellow-900">
+                        <span class="font-bold">採詩官提問：</span>「既然這些詩歌是要配樂『唱』給大眾聽的，歌詞就不能太文言或太複雜。如果要讓大家覺得『朗朗上口、很容易記住』，<span class="font-bold underline decoration-wavy decoration-yellow-400">你覺得歌詞的句子通常會有什麼特色？</span>（提示：想想你們現代流行歌的副歌）」
+                    </p>
+                </div>
+                <textarea rows="3" class="textarea-custom w-full rounded-xl p-4 border border-yellow-300 text-gray-700 resize-none" placeholder="我覺得歌詞的特色會是..."></textarea>
+            </section>
+
+            <!-- 關卡四 -->
+            <section class="macaron-green border-2 rounded-3xl p-6 sm:p-8 shadow-sm transform transition hover:-translate-y-1">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-2xl font-bold text-emerald-800">第四關：挑戰題（一）－北朝民歌的硬核風格</h2>
+                    <span class="stamp border-emerald-400 text-emerald-500">時代氛圍</span>
+                </div>
+                <div class="mb-4">
+                    <p class="text-lg leading-relaxed text-emerald-900">
+                        <span class="font-bold">採詩官提問：</span>「後來我們採詩的範圍擴大到了北方的鮮卑族。那裡環境嚴酷，長年打仗，甚至連女性都要會騎馬射箭。你覺得，在這種『全民皆兵』的環境下採集到的樂府詩，<span class="font-bold underline decoration-wavy decoration-emerald-400">聽起來的節奏和風格，會是『溫柔婉約』還是『粗獷直率』？為什麼？</span>」
+                    </p>
+                </div>
+                <textarea rows="3" class="textarea-custom w-full rounded-xl p-4 border border-emerald-200 text-gray-700 resize-none" placeholder="我認為風格是... 因為..."></textarea>
+            </section>
+
+            <!-- 關卡五 -->
+            <section class="macaron-purple border-2 rounded-3xl p-6 sm:p-8 shadow-sm transform transition hover:-translate-y-1">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-2xl font-bold text-fuchsia-800">第五關：挑戰題（二）－解鎖木蘭的真實社會</h2>
+                    <span class="stamp border-fuchsia-400 text-fuchsia-500">歷史情境</span>
+                </div>
+                <div class="mb-4">
+                    <p class="text-lg leading-relaxed text-fuchsia-900">
+                        <span class="font-bold">採詩官提問：</span>「在北朝，當兵有一個特殊的規定叫『府兵制』。國家發布徵兵令時不會配發武器和戰馬，當兵的人必須『自己花錢買裝備』！想像一下，如果有一位叫木蘭的女孩要代替老父親出征，<span class="font-bold underline decoration-wavy decoration-fuchsia-400">她在去軍營報到之前，第一件必須做的事情是什麼？</span>」
+                    </p>
+                </div>
+                <textarea rows="3" class="textarea-custom w-full rounded-xl p-4 border border-fuchsia-200 text-gray-700 resize-none" placeholder="木蘭出發前第一件必須做的事是..."></textarea>
+            </section>
+
+            <!-- 關卡六 (終極) -->
+            <section class="macaron-peach border-2 rounded-3xl p-6 sm:p-8 shadow-sm transform transition hover:-translate-y-1">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-2xl font-bold text-orange-800">終極關卡：思辨核心價值的跨界</h2>
+                    <span class="stamp border-orange-400 text-orange-500">文化思辨</span>
+                </div>
+                <div class="mb-4">
+                    <p class="text-lg leading-relaxed text-orange-900">
+                        <span class="font-bold">採詩官提問：</span>「恭喜你通過前五關！你已具備解碼《木蘭詩》的知識。現在，帶著這些知識回到你的時代。看著迪士尼電影《Mulan》的海報，這個故事打破國界、受到全世界歡迎。你認為<span class="font-bold underline decoration-wavy decoration-orange-400">『木蘭的故事』裡，包含了哪一種普世價值或人類共同的情感</span>，才能成功打破文化藩籬？」
+                    </p>
+                </div>
+                <textarea rows="4" class="textarea-custom w-full rounded-xl p-4 border border-orange-200 text-gray-700 resize-none" placeholder="我認為木蘭故事傳達的普世價值是..."></textarea>
+            </section>
+
+            <!-- 結語 -->
+            <div class="text-center pt-8 pb-12">
+                <p class="text-xl font-bold text-gray-700 mb-4">🎉 任務完成！將這份學習單存檔，準備迎接《木蘭詩》的正文挑戰吧！</p>
+                <button type="button" onclick="window.print()" class="bg-gradient-to-r from-pink-300 to-purple-300 hover:from-pink-400 hover:to-purple-400 text-white font-bold py-3 px-8 rounded-full shadow-md transition duration-300 transform hover:scale-105">
+                    🖨️ 列印 / 儲存學習單
+                </button>
             </div>
-        </div>
-
-        <!-- 劇情與選項顯示區 -->
-        <div id="game-content" class="flex-grow overflow-y-auto pr-2">
-            <!-- 內容將由 JavaScript 動態生成 -->
-        </div>
-
+            
+        </form>
     </div>
 
-    <script>
-        // --- 遊戲狀態管理 ---
-        let state = {
-            stage: 'intro', // 當前關卡
-            coins: 10,      // 軍費幣
-            hearts: 3,      // 警戒紅心
-            inventory: []   // 玩家獲得的物品或標籤
-        };
-
-        // --- 遊戲劇本資料 (Game Data) ---
-        // 包含了每個關卡的文本、選項與導致的結果
-        const storyData = {
-            'intro': {
-                title: "《木蘭征戰：軍事職人任務地圖》",
-                location: "首頁",
-                nodeIndex: -1,
-                text: `<p class="mb-4 text-lg md:text-xl leading-relaxed text-center">唧唧復唧唧，木蘭當戶織。<br>不聞機杼聲，惟聞女嘆息。</p>
-                       <p class="mb-4 leading-relaxed">突厥來犯，軍書十二卷，卷卷有爺名。阿爺無大兒，木蘭無長兄。妳決定挺身而出，代父從軍。</p>
-                       <p class="mb-6 leading-relaxed font-bold text-[#8b0000]">這是一場充滿危機的旅程。妳必須隱藏女兒身，運用智慧與職人精神，在軍營中生存下來並光榮返鄉。</p>
-                       <div class="bg-stone-200 p-4 rounded-md mb-6 border border-stone-400">
-                           <h3 class="font-bold mb-2">【小隊資源說明】</h3>
-                           <ul class="list-disc pl-5">
-                               <li>💰 <strong>軍費幣 (10枚)：</strong> 用於購買裝備或打通關節。</li>
-                               <li>❤️ <strong>警戒紅心 (3顆)：</strong> 代表女兒身暴露的風險。扣完 3 顆將 Game Over！</li>
-                           </ul>
-                       </div>`,
-                choices: [
-                    { text: "召集小隊，開始征途！", nextStage: 'stage1', action: null }
-                ]
-            },
-            
-            'stage1': {
-                title: "第一關：【木蘭村】代父從軍的職人採購",
-                location: "木蘭村",
-                nodeIndex: 0,
-                text: `<p class="mb-4 leading-relaxed">明天就要出發了。妳必須展現軍事職人的專業，備齊頂級裝備。妳跑遍了東、西、南、北四個市集。</p>
-                       <p class="mb-6 leading-relaxed">時間緊迫，妳手中的預算只有 <span class="font-bold text-yellow-700">10 枚軍費幣</span>。請小隊「物資官」與大家討論，這筆錢該如何投資最有效益？</p>`,
-                choices: [
-                    { 
-                        text: "【全副武裝】平均購買普通等級的馬、鞍韉、轡頭、長鞭。（花費 8 幣）", 
-                        nextStage: 'stage2', 
-                        action: () => { updateCoins(-8); addInventory("普通全套裝備"); showFeedback("穩紮穩打的選擇。裝備齊全讓妳安心上路。"); } 
-                    },
-                    { 
-                        text: "【重金投資】把大部分的錢拿去東市買一匹「頂級神速駿馬」。（花費 10 幣）", 
-                        nextStage: 'stage2', 
-                        action: () => { updateCoins(-10); addInventory("頂級駿馬"); showFeedback("妳獲得了極佳的機動力！「萬里赴戎機」對妳來說將輕鬆許多。"); } 
-                    },
-                    { 
-                        text: "【外觀至上】買最華麗、閃亮亮的將軍級黃金盔甲。（花費 10 幣）", 
-                        nextStage: 'stage2', 
-                        action: () => { updateCoins(-10); updateHearts(-1); showFeedback("太高調了！一進新兵營就引起大家側目，這對隱藏身分非常不利... (失去 1 顆警戒紅心)"); } 
-                    }
-                ]
-            },
-
-            'stage2': {
-                title: "第二關：【黃河與黑山】萬里赴戎機的心理防線",
-                location: "黃河與黑山",
-                nodeIndex: 1,
-                text: `<p class="mb-4 leading-relaxed">「不聞爺孃喚女聲，但聞黃河流水鳴濺濺...」</p>
-                       <p class="mb-4 leading-relaxed">離開溫暖的家，連夜行軍抵達黃河與黑山。這裡沒有父母的呼喚，只有惡劣的自然環境與敵軍的威脅。</p>
-                       <p class="mb-6 leading-relaxed">夜深人靜，周圍的新兵們都睡了。聽著燕山胡騎鳴啾啾，妳陷入了嚴重的「思鄉」情緒，心理壓力極大。作為一個專業的軍人，妳該如何穩定軍心？</p>`,
-                choices: [
-                    { 
-                        text: "【情緒發洩】跑到黃河邊，對著湍急的河水放聲大哭一場。", 
-                        nextStage: 'stage3', 
-                        action: () => { updateHearts(-1); showFeedback("妳的哭聲驚動了巡夜的士兵，大家開始懷疑妳的來歷與抗壓性... (失去 1 顆警戒紅心)"); } 
-                    },
-                    { 
-                        text: "【轉移注意力】坐在營火旁，默默地保養妳的兵器與裝備。", 
-                        nextStage: 'stage3', 
-                        action: () => { showFeedback("非常專業！磨刀的沙沙聲蓋過了思鄉的愁緒，妳冷靜了下來。"); } 
-                    },
-                    { 
-                        text: "【花錢消災】拿錢賄賂伙房兵，換取一頓家鄉口味的宵夜。", 
-                        nextStage: 'stage3', 
-                        action: () => { 
-                            if(state.coins >= 2) {
-                                updateCoins(-2); showFeedback("熟悉的味道撫慰了妳的心，雖然破費了，但心情好多了。(花費 2 幣)");
-                            } else {
-                                updateHearts(-1); showFeedback("妳的錢不夠！伙房兵不僅拒絕了妳，還四處散播妳是個嬌生慣養的傢伙... (失去 1 顆警戒紅心)");
-                            }
-                        } 
-                    }
-                ]
-            },
-
-            'stage3': {
-                title: "第三關：【燕山戰場】將軍百戰死的生存法則",
-                location: "前線戰場",
-                nodeIndex: 2,
-                text: `<p class="mb-4 leading-relaxed">「朔氣傳金柝，寒光照鐵衣。將軍百戰死，壯士十年歸。」</p>
-                       <p class="mb-4 leading-relaxed">時間快轉，長達十年的殘酷戰爭開始了。妳必須從基層士兵一路打拼。</p>
-                       <p class="mb-6 leading-relaxed">在一場激烈的肉搏戰中，妳的手臂受了深深的刀傷，鮮血直流。戰鬥結束後，軍醫正拿著藥箱朝妳走來，準備幫妳脫下鐵甲包紮... 危機出現了！妳該怎麼辦？</p>`,
-                choices: [
-                    { 
-                        text: "【乖乖聽話】讓軍醫脫下盔甲為妳療傷。", 
-                        nextStage: 'gameover_exposed', 
-                        action: () => { showFeedback("重大失誤！"); } 
-                    },
-                    { 
-                        text: "【強忍劇痛】一把推開軍醫，大喊「這點小傷算什麼！」，然後躲進無人的帳篷自己處理。", 
-                        nextStage: 'stage4', 
-                        action: () => { 
-                            showFeedback("妳成功保住了秘密！同袍們甚至因為妳的「男子氣概」而更加敬佩妳。");
-                            if(state.inventory.includes("頂級駿馬")) {
-                                setTimeout(() => alert("【系統提示】因為妳騎著頂級駿馬，在戰場上屢建奇功，獲得額外賞賜！ (+3 幣)"), 100);
-                                updateCoins(3);
-                            }
-                        } 
-                    },
-                    { 
-                        text: "【花錢買藥】偷偷塞錢給補給官，買下最好的金創藥自己暗中敷藥。", 
-                        nextStage: 'stage4', 
-                        action: () => { 
-                            if(state.coins >= 3) {
-                                updateCoins(-3); showFeedback("錢能解決的問題都不是問題。妳安全地處理了傷口。(花費 3 幣)");
-                            } else {
-                                updateHearts(-1); showFeedback("錢不夠！妳只能用劣質的布料隨便包紮，傷口發炎導致高燒，差點在昏迷中說出夢話暴露身分... (失去 1 顆警戒紅心)");
-                            }
-                        } 
-                    }
-                ]
-            },
-
-            'stage4': {
-                title: "第四關：【明堂】初心與榮耀的最終抉擇",
-                location: "朝廷明堂",
-                nodeIndex: 3,
-                text: `<p class="mb-4 leading-relaxed">「歸來見天子，天子坐明堂。策勳十二轉，賞賜百千強。」</p>
-                       <p class="mb-4 leading-relaxed">戰爭終於勝利！妳以戰功顯赫的將軍身分站在天子面前。天子十分賞識妳的軍事才華，決定賜予妳高官厚祿。</p>
-                       <p class="mb-6 leading-relaxed text-[#8b0000] font-bold">天子問道：「木蘭將軍，朕欲封你為尚書郎，留在朝廷輔佐朕，妳意下如何？」</p>
-                       <p class="mb-4 leading-relaxed">面對至高的權力與財富，這是對妳價值觀的最終考驗。請做出最後的決定：</p>`,
-                choices: [
-                    { 
-                        text: "【接受官職】謝主隆恩！臣願留在朝廷，享盡榮華富貴。", 
-                        nextStage: 'ending_bad', 
-                        action: () => {} 
-                    },
-                    { 
-                        text: "【不忘初心】木蘭不用尚書郎，願馳千里足，送兒還故鄉。", 
-                        nextStage: 'ending_good', 
-                        action: () => { updateHearts(1); /* 回收一顆心作為初心獎勵 */ } 
-                    }
-                ]
-            },
-
-            'ending_good': {
-                title: "🏆 完美結局：脫我戰時袍，著我舊時裳",
-                location: "故鄉",
-                nodeIndex: 4,
-                text: `<p class="mb-4 leading-relaxed">「開我東閣門，坐我西閣床。脫我戰時袍，著我舊時裳。當窗理雲鬢，對鏡帖花黃。」</p>
-                       <p class="mb-4 leading-relaxed">妳騎著千里馬回到了闊別十年的故鄉。爺孃姊弟都出來迎接妳。</p>
-                       <p class="mb-4 leading-relaxed">當妳換回女裝，走出房門拜見當年出生入死的戰友時，他們全都驚呆了：「同行十二年，不知木蘭是女郎！」</p>
-                       <p class="mb-6 font-bold text-green-700 text-xl text-center mt-8">恭喜小隊完美通關！<br>妳不僅展現了頂尖的軍事職人精神，更堅守了對家人的初心。</p>`,
-                choices: [
-                    { text: "再玩一次", nextStage: 'intro', action: () => { resetGame(); } }
-                ]
-            },
-
-            'ending_bad': {
-                title: "結局：迷失在權力的迴廊",
-                location: "朝廷明堂",
-                nodeIndex: 4,
-                text: `<p class="mb-4 leading-relaxed">妳接受了尚書郎的官職，留在了長安。</p>
-                       <p class="mb-4 leading-relaxed">然而，朝廷的政治鬥爭比燕山的戰場更加險惡。在一次政敵的暗算中，妳在軍醫檢查時暴露了女兒身。在古代，欺君之罪是殺頭大罪...</p>
-                       <p class="mb-6 font-bold text-red-700 text-xl text-center mt-8">Game Over<br>妳贏得了戰爭，卻輸給了貪婪，忘記了當初「代父從軍」的初心。</p>`,
-                choices: [
-                    { text: "重新挑戰", nextStage: 'intro', action: () => { resetGame(); } }
-                ]
-            },
-
-            'gameover_exposed': {
-                title: "Game Over：身分敗露",
-                location: "軍營",
-                nodeIndex: -1,
-                text: `<p class="mb-4 leading-relaxed text-red-700 font-bold">「妳...妳居然是女人？！」</p>
-                       <p class="mb-4 leading-relaxed">軍醫解開妳的盔甲，震驚地大喊。消息迅速傳遍軍營，引發了軒然大波。按照軍規，女子從軍是死罪。妳被押解回京，不僅未能盡孝，還連累了家人。</p>
-                       <p class="mb-6 font-bold text-red-700 text-xl text-center mt-8">任務失敗</p>`,
-                choices: [
-                    { text: "重新挑戰", nextStage: 'intro', action: () => { resetGame(); } }
-                ]
-            },
-
-            'gameover_hearts': {
-                title: "Game Over：壓力崩潰",
-                location: "不明",
-                nodeIndex: -1,
-                text: `<p class="mb-4 leading-relaxed">妳的「警戒紅心」已經扣除完畢。</p>
-                       <p class="mb-4 leading-relaxed">在長期的心理壓力與連續的破綻下，妳的行為越來越引人懷疑。最終，在一次長官的突擊檢查中，妳的女兒身分徹底敗露...</p>
-                       <p class="mb-6 font-bold text-red-700 text-xl text-center mt-8">任務失敗：請注意控管危機與心理壓力</p>`,
-                choices: [
-                    { text: "重新挑戰", nextStage: 'intro', action: () => { resetGame(); } }
-                ]
-            }
-        };
-
-        const gameContent = document.getElementById('game-content');
-        const statusBar = document.getElementById('status-bar');
-        const progressBar = document.getElementById('progress-bar');
-        const coinCount = document.getElementById('coin-count');
-        const heartCount = document.getElementById('heart-count');
-        const currentLocationLabel = document.getElementById('current-location');
-
-        // 重新開始遊戲
-        function resetGame() {
-            state.stage = 'intro';
-            state.coins = 10;
-            state.hearts = 3;
-            state.inventory = [];
-            updateUI();
-            render();
-        }
-
-        // 更新硬幣
-        function updateCoins(amount) {
-            state.coins += amount;
-            if(state.coins < 0) state.coins = 0;
-            updateUI();
-        }
-
-        // 更新紅心
-        function updateHearts(amount) {
-            state.hearts += amount;
-            if(state.hearts > 3) state.hearts = 3;
-            updateUI();
-            
-            // 檢查是否 Game Over
-            if(state.hearts <= 0 && state.stage !== 'gameover_hearts') {
-                setTimeout(() => {
-                    state.stage = 'gameover_hearts';
-                    render();
-                }, 1500); // 給予一點延遲讓玩家看到反饋
-            }
-        }
-
-        // 新增物品/標籤
-        function addInventory(item) {
-            state.inventory.push(item);
-        }
-
-        // 更新頂部狀態列 UI
-        function updateUI() {
-            coinCount.innerText = state.coins;
-            heartCount.innerText = state.hearts;
-            
-            // 更新地圖節點顏色
-            const currentData = storyData[state.stage];
-            currentLocationLabel.innerText = currentData.location;
-
-            // 重置所有節點
-            for(let i=0; i<=4; i++) {
-                const node = document.getElementById(`node-${i}`);
-                if(node) {
-                    node.classList.remove('bg-[#8b0000]', 'border-yellow-500', 'bg-stone-400', 'border-[#5a4a3a]');
-                    if(i === currentData.nodeIndex) {
-                        // 當前節點 (紅色 + 金邊)
-                        node.classList.add('bg-[#8b0000]', 'border-yellow-500');
-                    } else if (i < currentData.nodeIndex) {
-                        // 已通過節點 (紅色)
-                        node.classList.add('bg-[#8b0000]', 'border-[#5a4a3a]');
-                    } else {
-                        // 未抵達節點 (灰色)
-                        node.classList.add('bg-stone-400', 'border-[#5a4a3a]');
-                    }
-                }
-            }
-        }
-
-        // 顯示小提示/回饋 (類似傳統 RPG 的對話框)
-        function showFeedback(msg) {
-            // 創建一個臨時的對話框在畫面上方
-            const feedbackDiv = document.createElement('div');
-            feedbackDiv.className = 'fixed top-10 left-1/2 transform -translate-x-1/2 bg-black bg-opacity-80 text-white px-6 py-3 rounded-lg shadow-lg z-50 text-center fade-in max-w-sm';
-            feedbackDiv.innerHTML = msg;
-            document.body.appendChild(feedbackDiv);
-            
-            // 3秒後消失
-            setTimeout(() => {
-                feedbackDiv.style.opacity = '0';
-                feedbackDiv.style.transition = 'opacity 0.5s';
-                setTimeout(() => feedbackDiv.remove(), 500);
-            }, 3000);
-        }
-
-        // 渲染當前畫面
-        function render() {
-            const currentData = storyData[state.stage];
-            
-            // 處理標題列與進度條的顯示/隱藏
-            if (state.stage === 'intro' || state.stage.startsWith('gameover')) {
-                statusBar.classList.add('hidden');
-                progressBar.classList.add('hidden');
-            } else {
-                statusBar.classList.remove('hidden');
-                progressBar.classList.remove('hidden');
-            }
-
-            updateUI(); // 確保 UI 數字是最新的
-
-            // 組合 HTML 結構
-            let htmlContent = `
-                <div class="fade-in">
-                    <h2 class="text-2xl md:text-3xl font-black text-center mb-6 text-[#8b0000] border-b-2 border-stone-300 pb-2">${currentData.title}</h2>
-                    <div class="text-lg text-stone-800 mb-8">
-                        ${currentData.text}
-                    </div>
-                    <div class="flex flex-col space-y-4 mt-8">
-            `;
-
-            // 生成選項按鈕
-            currentData.choices.forEach((choice, index) => {
-                htmlContent += `
-                    <button class="btn-choice w-full text-left bg-stone-100 border-l-4 border-stone-400 p-4 rounded shadow hover:shadow-md text-base md:text-lg font-semibold text-stone-800" onclick="handleChoice(${index})">
-                        ▶ ${choice.text}
-                    </button>
-                `;
-            });
-
-            htmlContent += `
-                    </div>
-                </div>
-            `;
-
-            gameContent.innerHTML = htmlContent;
-            
-            // 自動滾動到頂部
-            gameContent.scrollTop = 0;
-        }
-
-        // 處理玩家選擇
-        window.handleChoice = function(choiceIndex) {
-            const currentData = storyData[state.stage];
-            const choice = currentData.choices[choiceIndex];
-            
-            // 執行選項附帶的動作 (扣錢、扣血等)
-            if (choice.action) {
-                choice.action();
-            }
-
-            // 如果在 action 執行後沒有觸發 Game Over，則進入下一關
-            if (state.hearts > 0 || state.stage.startsWith('ending')) {
-                 state.stage = choice.nextStage;
-                 // 加入一點點延遲讓玩家有過渡感
-                 gameContent.innerHTML = '<div class="flex justify-center items-center h-full"><i class="fa-solid fa-spinner fa-spin text-3xl text-stone-400"></i></div>';
-                 setTimeout(() => {
-                     render();
-                 }, 400);
-            }
-        };
-
-        // 網頁載入完成後初始化遊戲
-        window.onload = function() {
-            render();
-        };
-    </script>
 </body>
 </html>
