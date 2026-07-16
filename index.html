@@ -18,10 +18,9 @@
         .macaron-yellow { background-color: #FFF9C4; border-color: #FFF59D; }
         .macaron-green { background-color: #E8F5E9; border-color: #C8E6C9; }
         .macaron-purple { background-color: #F3E5F5; border-color: #E1BEE7; }
-        .macaron-peach { background-color: #FBE9E7; border-color: #FFCCBC; }
         
         .textarea-custom {
-            background-color: rgba(255, 255, 255, 0.7);
+            background-color: rgba(255, 255, 255, 0.75);
             transition: all 0.3s ease;
         }
         .textarea-custom:focus {
@@ -30,12 +29,12 @@
             box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5);
         }
         .stamp {
-            border: 2px dashed #ff9a9e;
-            color: #ff9a9e;
+            border: 2px solid;
             padding: 4px 12px;
-            border-radius: 8px;
+            border-radius: 6px;
             font-weight: bold;
-            transform: rotate(-5deg);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
             display: inline-block;
         }
     </style>
@@ -47,41 +46,44 @@
         <header class="text-center mb-10 bg-white p-8 rounded-3xl shadow-sm border border-gray-100 relative overflow-hidden">
             <div class="absolute top-0 left-0 w-full h-3 bg-gradient-to-r from-[#FFB7B2] via-[#E2F0CB] to-[#B5EAD7]"></div>
             <h1 class="text-3xl sm:text-4xl font-bold text-gray-800 mb-4 tracking-wider">📜 穿越時空：樂府文學之旅</h1>
-            <p class="text-lg text-gray-600 mb-6 font-medium">—— 來自漢代採詩官的解密挑戰 ——</p>
+            <p class="text-lg text-gray-600 mb-6 font-medium">—— 探尋漢代採詩官的專業與工序 ——</p>
             
             <div class="bg-gray-50 rounded-2xl p-6 text-left border-l-4 border-[#FFDAC1] shadow-inner">
                 <p class="text-lg leading-relaxed text-gray-700">
-                    <span class="font-bold text-xl text-[#ff9a9e]">「你好，時空旅人！</span>我是漢代樂府機構的<span class="font-bold">『採詩官-本官』</span>。
-                    聽說你們即將閱讀北朝傳唱的神曲《木蘭詩》？在出發前，本官需要你協助整理我們樂府的機密檔案，與我一同釐清這首詩背後的文學密碼。準備好接受挑戰了嗎？」
+                    <span class="font-bold text-xl text-[#ff9a9e]">「你好，時空旅人！</span>我是漢代樂府機構的<span class="font-bold">『採詩官』</span>。<br><br>
+                    〈木蘭詩〉形式上屬於「樂府詩」[cite: 1]。「樂府」是漢武帝時期掌管音樂的官署名，負責採集民間歌謠，並且加以整理配樂，後人把樂府官署採集、創作的歌詞，統稱為「樂府詩」[cite: 1]。<br><br>
+                    在出發閱讀這首傳唱千年的神曲前，你需要先了解我們採詩官的專業素養與工作流程。請帶著職人般的專注，完成以下五項專業思辨任務！」
                 </p>
             </div>
         </header>
 
         <form class="space-y-8">
 
-            <!-- 關卡一 -->
-            <section class="macaron-blue border-2 rounded-3xl p-6 sm:p-8 shadow-sm transform transition hover:-translate-y-1">
+            <!-- 任務一 -->
+            <section class="macaron-blue border rounded-3xl p-6 sm:p-8 shadow-sm">
                 <div class="flex items-center justify-between mb-4">
-                    <h2 class="text-2xl font-bold text-cyan-800">第一關：暖身題－樂府官的產生</h2>
-                    <span class="stamp border-cyan-400 text-cyan-500">尋找初衷</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-cyan-800">任務一：暖身題－傾聽民意的專業</h2>
+                    <span class="stamp border-cyan-400 text-cyan-600">設立初衷</span>
                 </div>
                 <div class="mb-4">
                     <p class="text-lg leading-relaxed text-cyan-900">
-                        <span class="font-bold">採詩官提問：</span>「皇上每天在宮裡有聽不完的宮廷雅樂，但他卻特別擴建了『樂府』這個機構，派我們這些樂府官到街頭巷尾去聽老百姓的歌。你推測一下，高高在上的皇上，<span class="font-bold underline decoration-wavy decoration-cyan-400">為什麼要特地蒐集平民百姓的歌謠呢？</span>」
+                        你是漢代樂府機構的「採詩官」，皇上每天在宮裡有聽不完的宮廷雅樂，而他又特別擴建了『樂府』這個機構，派我們這些樂府官到街頭巷尾去聽老百姓的歌[cite: 1]。<br><br>
+                        <span class="font-bold">推測一下，高高在上的皇上，為什麼要特地蒐集平民百姓的歌謠呢？[cite: 1]</span>
                     </p>
                 </div>
-                <textarea rows="3" class="textarea-custom w-full rounded-xl p-4 border border-cyan-200 text-gray-700 resize-none" placeholder="時空旅人的推測是... (提示：想想統治者想了解什麼？)"></textarea>
+                <textarea rows="3" class="textarea-custom w-full rounded-xl p-4 border border-cyan-200 text-gray-700 resize-none" placeholder="我的推測是..."></textarea>
             </section>
 
-            <!-- 關卡二 -->
-            <section class="macaron-pink border-2 rounded-3xl p-6 sm:p-8 shadow-sm transform transition hover:-translate-y-1">
+            <!-- 任務二 -->
+            <section class="macaron-pink border rounded-3xl p-6 sm:p-8 shadow-sm">
                 <div class="flex items-center justify-between mb-4">
-                    <h2 class="text-2xl font-bold text-rose-800">第二關：基礎題（一）－樂府詩的 SOP</h2>
-                    <span class="stamp border-rose-300 text-rose-400">標準流程</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-rose-800">任務二：基礎題－採集與配樂的工序</h2>
+                    <span class="stamp border-rose-300 text-rose-500">標準流程</span>
                 </div>
                 <div class="mb-4">
                     <p class="text-lg leading-relaxed text-rose-900">
-                        <span class="font-bold">採詩官提問：</span>「我們在街頭聽到好歌後，會把『歌詞』記錄下來，帶回樂府請樂師配上『音樂』，讓大家可以傳唱。如果請你在腦海中畫出一首樂府詩誕生的『流程圖』，<span class="font-bold underline decoration-wavy decoration-rose-300">你會怎麼描述這三個步驟？</span>」
+                        我們採詩官在街頭聽到好歌後，會把『歌詞』記錄下來，帶回樂府部門請樂師配上『音樂』，讓大家可以傳唱[cite: 1]。<br><br>
+                        <span class="font-bold">請寫下一首樂府詩誕生的三個步驟？[cite: 1]</span>
                     </p>
                 </div>
                 <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -93,66 +95,55 @@
                 </div>
             </section>
 
-            <!-- 關卡三 -->
-            <section class="macaron-yellow border-2 rounded-3xl p-6 sm:p-8 shadow-sm transform transition hover:-translate-y-1">
+            <!-- 任務三 -->
+            <section class="macaron-yellow border rounded-3xl p-6 sm:p-8 shadow-sm">
                 <div class="flex items-center justify-between mb-4">
-                    <h2 class="text-2xl font-bold text-yellow-800">第三關：基礎題（二）－自帶 BGM 的歌詞密碼</h2>
-                    <span class="stamp border-yellow-400 text-yellow-600">流行元素</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-yellow-800">任務三：基礎題－傳唱的密碼</h2>
+                    <span class="stamp border-yellow-400 text-yellow-600">文學特色</span>
                 </div>
                 <div class="mb-4">
                     <p class="text-lg leading-relaxed text-yellow-900">
-                        <span class="font-bold">採詩官提問：</span>「既然這些詩歌是要配樂『唱』給大眾聽的，歌詞就不能太文言或太複雜。如果要讓大家覺得『朗朗上口、很容易記住』，<span class="font-bold underline decoration-wavy decoration-yellow-400">你覺得歌詞的句子通常會有什麼特色？</span>（提示：想想你們現代流行歌的副歌）」
+                        承上題，既然這些樂府詩歌是要配樂『唱』給大眾聽的，要讓大家覺得『朗朗上口、很容易記住』[cite: 1]。<br><br>
+                        <span class="font-bold">推測「樂府詩」的詩句會有哪些特色？(至少說明2項)[cite: 1]</span>
                     </p>
                 </div>
-                <textarea rows="3" class="textarea-custom w-full rounded-xl p-4 border border-yellow-300 text-gray-700 resize-none" placeholder="我覺得歌詞的特色會是..."></textarea>
+                <textarea rows="3" class="textarea-custom w-full rounded-xl p-4 border border-yellow-300 text-gray-700 resize-none" placeholder="1. &#10;2. "></textarea>
             </section>
 
-            <!-- 關卡四 -->
-            <section class="macaron-green border-2 rounded-3xl p-6 sm:p-8 shadow-sm transform transition hover:-translate-y-1">
+            <!-- 任務四 -->
+            <section class="macaron-green border rounded-3xl p-6 sm:p-8 shadow-sm">
                 <div class="flex items-center justify-between mb-4">
-                    <h2 class="text-2xl font-bold text-emerald-800">第四關：挑戰題（一）－北朝民歌的硬核風格</h2>
-                    <span class="stamp border-emerald-400 text-emerald-500">時代氛圍</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-emerald-800">任務四：挑戰題－時代環境的淬鍊</h2>
+                    <span class="stamp border-emerald-400 text-emerald-600">時代氛圍</span>
                 </div>
                 <div class="mb-4">
                     <p class="text-lg leading-relaxed text-emerald-900">
-                        <span class="font-bold">採詩官提問：</span>「後來我們採詩的範圍擴大到了北方的鮮卑族。那裡環境嚴酷，長年打仗，甚至連女性都要會騎馬射箭。你覺得，在這種『全民皆兵』的環境下採集到的樂府詩，<span class="font-bold underline decoration-wavy decoration-emerald-400">聽起來的節奏和風格，會是『溫柔婉約』還是『粗獷直率』？為什麼？</span>」
+                        後來採詩官的採詩範圍從中原擴大到了北方外族[cite: 1]。那裡環境嚴酷，長年打仗，甚至連女性都要會騎馬射箭[cite: 1]。<br><br>
+                        <span class="font-bold">〈木蘭詩〉就是在這種『全民皆兵』的環境下採集到的樂府詩，推測〈木蘭詩〉的詩歌節奏和風格，會是如何？為什麼？[cite: 1]</span>
                     </p>
                 </div>
-                <textarea rows="3" class="textarea-custom w-full rounded-xl p-4 border border-emerald-200 text-gray-700 resize-none" placeholder="我認為風格是... 因為..."></textarea>
+                <textarea rows="3" class="textarea-custom w-full rounded-xl p-4 border border-emerald-200 text-gray-700 resize-none" placeholder="我認為節奏和風格是... 因為..."></textarea>
             </section>
 
-            <!-- 關卡五 -->
-            <section class="macaron-purple border-2 rounded-3xl p-6 sm:p-8 shadow-sm transform transition hover:-translate-y-1">
+            <!-- 任務五 -->
+            <section class="macaron-purple border rounded-3xl p-6 sm:p-8 shadow-sm">
                 <div class="flex items-center justify-between mb-4">
-                    <h2 class="text-2xl font-bold text-fuchsia-800">第五關：挑戰題（二）－解鎖木蘭的真實社會</h2>
-                    <span class="stamp border-fuchsia-400 text-fuchsia-500">歷史情境</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-fuchsia-800">任務五：終極挑戰－跨越國界的共鳴</h2>
+                    <span class="stamp border-fuchsia-400 text-fuchsia-600">核心價值</span>
                 </div>
                 <div class="mb-4">
                     <p class="text-lg leading-relaxed text-fuchsia-900">
-                        <span class="font-bold">採詩官提問：</span>「在北朝，當兵有一個特殊的規定叫『府兵制』。國家發布徵兵令時不會配發武器和戰馬，當兵的人必須『自己花錢買裝備』！想像一下，如果有一位叫木蘭的女孩要代替老父親出征，<span class="font-bold underline decoration-wavy decoration-fuchsia-400">她在去軍營報到之前，第一件必須做的事情是什麼？</span>」
+                        〈木蘭詩〉是一首民間詩歌，不知起於何代，也不知道作者是誰，但卻能廣為流傳至今[cite: 1]。不只在華人世界流傳，更被多次翻拍成電影在全球放映[cite: 1]。<br><br>
+                        <span class="font-bold">觀看「木蘭故事」，推測這個故事能夠流傳至今，還能夠打破國界廣為流傳，受大家歡迎的原因為何？(除了被選入課文外)[cite: 1]</span>
                     </p>
                 </div>
-                <textarea rows="3" class="textarea-custom w-full rounded-xl p-4 border border-fuchsia-200 text-gray-700 resize-none" placeholder="木蘭出發前第一件必須做的事是..."></textarea>
-            </section>
-
-            <!-- 關卡六 (終極) -->
-            <section class="macaron-peach border-2 rounded-3xl p-6 sm:p-8 shadow-sm transform transition hover:-translate-y-1">
-                <div class="flex items-center justify-between mb-4">
-                    <h2 class="text-2xl font-bold text-orange-800">終極關卡：思辨核心價值的跨界</h2>
-                    <span class="stamp border-orange-400 text-orange-500">文化思辨</span>
-                </div>
-                <div class="mb-4">
-                    <p class="text-lg leading-relaxed text-orange-900">
-                        <span class="font-bold">採詩官提問：</span>「恭喜你通過前五關！你已具備解碼《木蘭詩》的知識。現在，帶著這些知識回到你的時代。看著迪士尼電影《Mulan》的海報，這個故事打破國界、受到全世界歡迎。你認為<span class="font-bold underline decoration-wavy decoration-orange-400">『木蘭的故事』裡，包含了哪一種普世價值或人類共同的情感</span>，才能成功打破文化藩籬？」
-                    </p>
-                </div>
-                <textarea rows="4" class="textarea-custom w-full rounded-xl p-4 border border-orange-200 text-gray-700 resize-none" placeholder="我認為木蘭故事傳達的普世價值是..."></textarea>
+                <textarea rows="4" class="textarea-custom w-full rounded-xl p-4 border border-fuchsia-200 text-gray-700 resize-none" placeholder="我推測受歡迎的原因是..."></textarea>
             </section>
 
             <!-- 結語 -->
             <div class="text-center pt-8 pb-12">
-                <p class="text-xl font-bold text-gray-700 mb-4">🎉 任務完成！將這份學習單存檔，準備迎接《木蘭詩》的正文挑戰吧！</p>
-                <button type="button" onclick="window.print()" class="bg-gradient-to-r from-pink-300 to-purple-300 hover:from-pink-400 hover:to-purple-400 text-white font-bold py-3 px-8 rounded-full shadow-md transition duration-300 transform hover:scale-105">
+                <p class="text-xl font-bold text-gray-700 mb-4">🎉 任務完成！你已具備解讀經典的專業素養，準備迎接正文挑戰吧！</p>
+                <button type="button" onclick="window.print()" class="bg-white border-2 border-gray-300 text-gray-700 hover:bg-gray-50 font-bold py-3 px-8 rounded-full shadow-sm transition duration-300">
                     🖨️ 列印 / 儲存學習單
                 </button>
             </div>
